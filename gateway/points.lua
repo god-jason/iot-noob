@@ -207,8 +207,11 @@ function points.parseWord(point, data, address)
     -- 字序，以支持CDAB的字序
     if feature.word > 1 and point.swap then
         local bs = {}
-        for i = #buf, 1, -2 do
-            table.insert(bs, string.sub(buf, i, i + 1))
+        -- for i = #buf, 1, -2 do
+        --     table.insert(bs, string.sub(buf, i, i + 1))
+        -- end
+        for i = 1, feature.word*2, 2 do
+            table.insert(bs, 1, string.sub(buf, i, i + 1))
         end
         buf = table.concat(bs)
     end
